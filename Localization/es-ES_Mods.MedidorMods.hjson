@@ -75,6 +75,11 @@ Configs: {
 			Tooltip: Por debajo de 60 FPS, las luces y los bloques se refrescan un poco menos a menudo. Solo actúa con la iluminación en Color; Blanca ya gasta menos.
 		}
 
+		ZonasListas: {
+			Label: Menos tirones al explorar
+			Tooltip: Prepara poco a poco las zonas del mapa que tienes cerca, en vez de hacerlo de golpe al llegar.
+		}
+
 		MemoriaLimpia: {
 			Label: Devolver la memoria que sobra
 			Tooltip: Al entrar en un mundo, devuelve al PC la memoria que quedó vacía tras cargar los mods. Alarga la carga un par de segundos.

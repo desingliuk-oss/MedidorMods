@@ -1,5 +1,5 @@
 displayName = Optimizador y medidor / Optimizer and Profiler
 author = Liu
-version = 0.3
+version = 0.4
 side = Client
 buildIgnore = *.csproj, *.user, *.sln, *.md, .gitignore, .gitattributes, .git\*, bin\*, obj\*, .vs\*, .vscode\*, Properties\*, capturas\*

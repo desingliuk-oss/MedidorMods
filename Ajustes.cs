@@ -14,6 +14,7 @@ public class Ajustes : ModConfig
 	[DefaultValue(true)] public bool LucesTranquilas;
 	[DefaultValue(true)] public bool VelocidadNormal;
 	[DefaultValue(true)] public bool MemoriaLimpia;
+	[DefaultValue(true)] public bool ZonasListas;
 
 	public override void OnChanged()
 	{
@@ -22,5 +23,6 @@ public class Ajustes : ModConfig
 		Optimizador.LucesTranquilas = LucesTranquilas;
 		Optimizador.VelocidadNormal = VelocidadNormal;
 		Optimizador.MemoriaLimpia = MemoriaLimpia;
+		Optimizador.ZonasListas = ZonasListas;
 	}
 }

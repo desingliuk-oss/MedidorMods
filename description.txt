@@ -6,6 +6,7 @@ Mejoras (se pueden apagar una a una en la configuración del mod):
 - No se repiten cuentas que dan lo mismo.
 - Las luces descansan un poco cuando el juego va lento.
 - Se devuelve al PC la memoria que sobra tras cargar los mods.
+- Hay menos tirones al explorar zonas nuevas del mapa.
 
 Para medir, escribe /medir dentro de un mundo, juega un rato y vuelve a escribir /medir.
 
@@ -19,5 +20,6 @@ Fixes (each one can be turned off in the mod config):
 - Checks with the same result are not repeated.
 - Lighting rests a little when the game is slow.
 - Memory left over from loading mods is given back.
+- Exploring new map areas causes fewer stutters.
 
 To measure, type /profile inside a world, play for a while and type /profile again.

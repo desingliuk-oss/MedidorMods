@@ -21,7 +21,7 @@ internal static class Optimizador
 	private const BindingFlags Todo = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
 	// Los pone Ajustes. Son campos sueltos para poder compararlos uno a uno sin recargar.
-	internal static bool DibujosInutiles, CuentasRepetidas, LucesTranquilas, VelocidadNormal, MemoriaLimpia;
+	internal static bool DibujosInutiles, CuentasRepetidas, LucesTranquilas, VelocidadNormal, MemoriaLimpia, ZonasListas;
 
 	/// <summary>Trabajo evitado, para enseñarlo en la ventana.</summary>
 	internal static long Dibujos, Cuentas, Luces;
@@ -39,7 +39,7 @@ internal static class Optimizador
 
 	internal static void Olvidar()
 	{
-		DibujosInutiles = CuentasRepetidas = LucesTranquilas = VelocidadNormal = MemoriaLimpia = false;
+		DibujosInutiles = CuentasRepetidas = LucesTranquilas = VelocidadNormal = MemoriaLimpia = ZonasListas = false;
 		efectosHasta = 0;
 		guardado = -1;
 		listaDeCopias = null;
@@ -72,6 +72,57 @@ internal static class Optimizador
 		System.Runtime.GCSettings.LargeObjectHeapCompactionMode = System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce;
 		GC.Collect(2, GCCollectionMode.Aggressive, true, true);
 		anotar($"Memoria devuelta: {(antes - GC.GetGCMemoryInfo(GCKind.Any).TotalCommittedBytes) >> 20} MB en {reloj.ElapsedMilliseconds} ms");
+	}
+
+	// --- Zonas del mapa -------------------------------------------------------------
+
+	private static Point zona;
+	private static int columna;
+
+	/// <summary>Otro mundo tiene otras zonas: una a medias no vale.</summary>
+	internal static void OtroMundo() => columna = 0;
+
+	/// <summary>
+	/// Terraria encaja los bloques de cada zona de 200x150 la primera vez que se acerca a la pantalla, los 30 000
+	/// en un fotograma. Aquí se hace lo mismo con las zonas vecinas, unas columnas por turno, antes de que se vean.
+	/// </summary>
+	internal static void PrepararZonas()
+	{
+		var zonas = Main.sectionManager;
+		if (!ZonasListas || !zonas.AnyUnfinishedSections)
+			return;
+		bool Falta(int x, int y) => zonas.SectionLoaded(x, y) && !zonas.SectionFramed(x, y);
+		if (columna == 0 || !Falta(zona.X, zona.Y)) {
+			columna = 0;
+			var aqui = Main.LocalPlayer.Center.ToTileCoordinates();
+			int cerca = int.MaxValue;
+			for (int x = aqui.X / 200 - 1; x <= aqui.X / 200 + 1; x++)
+				for (int y = aqui.Y / 150 - 1; y <= aqui.Y / 150 + 1; y++) {
+					int lejos = Math.Abs(x * 200 + 100 - aqui.X) + Math.Abs(y * 150 + 75 - aqui.Y);
+					if (lejos < cerca && Falta(x, y))
+						(cerca, zona) = (lejos, new Point(x, y));
+				}
+			if (cerca == int.MaxValue)
+				return;
+		}
+		// Los mismos límites que WorldGen.SectionTileFrame, con un bloque de margen por cada lado.
+		WorldGen.GetSectionBounds(zona.X, zona.Y, zona.X, zona.Y, out int x0, out int x1, out int y0, out int y1);
+		long inicio = System.Diagnostics.Stopwatch.GetTimestamp();
+		bool antes = WorldGen.noMapUpdate;
+		WorldGen.noMapUpdate = true;
+		try {
+			for (int x = x0 - 1 + columna; x < x1 + 1; x++, columna++) {
+				if (Ms(System.Diagnostics.Stopwatch.GetTimestamp() - inicio) > 3)
+					return;
+				for (int y = y0 - 1; y < y1 + 1; y++)
+					WorldGen.Reframe(x, y, true);
+			}
+			zonas.SetSectionFramed(zona.X, zona.Y);
+			columna = 0;
+		}
+		finally {
+			WorldGen.noMapUpdate = antes;
+		}
 	}
 
 	// --- Dibujos inútiles de otros mods ------------------------------------------

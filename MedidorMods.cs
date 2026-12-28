@@ -180,6 +180,10 @@ public class SistemaMedidor : ModSystem
 {
 	public override void UpdateUI(GameTime gameTime) => Control.Avanzar();
 
+	public override void OnWorldLoad() => Optimizador.OtroMundo();
+
+	public override void PostUpdateEverything() => Optimizador.PrepararZonas();
+
 	public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers) =>
 		layers.Add(new LegacyGameInterfaceLayer("MedidorMods: Aviso", Control.DibujarAviso, InterfaceScaleType.UI));
 

@@ -75,6 +75,11 @@ Configs: {
 			Tooltip: Below 60 FPS, lights and tiles refresh slightly less often. Only works with Color lighting; White already costs less.
 		}
 
+		ZonasListas: {
+			Label: Fewer stutters when exploring
+			Tooltip: Prepares nearby map areas little by little instead of all at once when you arrive.
+		}
+
 		MemoriaLimpia: {
 			Label: Give back spare memory
 			Tooltip: When entering a world, returns the memory left empty after loading mods. Makes loading a couple of seconds longer.

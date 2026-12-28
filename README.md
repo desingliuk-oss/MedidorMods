@@ -12,6 +12,7 @@ Cada mejora se puede apagar en la configuración del mod.
 | Saltar dibujos que nadie ve | Wrath of the Gods y Hunt of the Old God redibujan al personaje en cada fotograma para efectos que casi nunca están activos. |
 | No repetir cuentas | Recuerda un momento si hay un pilón cerca y cuánto llevas del bestiario. |
 | Devolver la memoria que sobra | Al entrar en un mundo, devuelve la que quedó vacía tras cargar los mods: 1,4 GB con 86 mods. Alarga la carga unos 2 segundos. |
+| Menos tirones al explorar | Terraria coloca los 30 000 bloques de cada zona nueva en un fotograma. Con esto se preparan poco a poco antes de llegar. |
 | Luces más tranquilas | Por debajo de 60 FPS, luces y bloques se refrescan cada 6 fotogramas en vez de cada 4. Solo actúa con la iluminación en Color. |
 
 ### Resultados
