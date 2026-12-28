@@ -55,6 +55,10 @@ Cada medición se guarda como texto en `tModLoader/MedidorMods`, dentro de tus d
 
 Copia esta carpeta en `ModSources` con el nombre `MedidorMods` y usa **Compilar y recargar**. Hace falta el SDK de .NET 8.
 
+## Compatibilidad
+
+Probado a la vez con 85 mods de otros autores, como Calamity, Thorium, Fargo's Souls e Infernum. La [lista completa con versiones](COMPATIBILIDAD.md) indica también qué falta por probar.
+
 ## Licencia
 
 Puedes usarlo gratis, incluirlo en colecciones y aprender del código. No puedes volver a subirlo, venderlo ni presentarlo como tuyo. Si reutilizas una parte, da crédito a **Liu** y enlaza aquí. Los detalles están en [LICENSE.md](LICENSE.md).
