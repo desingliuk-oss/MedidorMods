@@ -1,0 +1,43 @@
+[h1]Optimizador y medidor[/h1]
+Hace que tModLoader vaya mejor [b]con muchos mods[/b] y te enseña cuáles lo frenan.
+[list]
+[*]El juego no va a cámara lenta por debajo de 60 FPS.
+[*]Evita dibujos que no se ven y cuentas repetidas.
+[*]Devuelve al PC la memoria que sobra tras cargar los mods.
+[*]Reduce los tirones al explorar zonas nuevas del mapa.
+[/list]
+Las mejoras actúan solas. Cada una se puede apagar en la configuración del mod.
+
+[b]Resultados[/b] con 86 mods en un i5-13420H, sin garantía de que sean iguales en tu PC:
+[list]
+[*]Alrededor de un 20 % menos de trabajo del procesador por fotograma a 1280x720.
+[*]1,4 GB menos de memoria reservada al entrar en un mundo.
+[/list]
+Buena parte de la mejora por fotograma depende de tener activos Wrath of the Gods y Hunt of the Old God.
+
+[b]Para medir:[/b] escribe /medir dentro de un mundo, juega un rato y vuelve a escribir /medir. Mientras mide, el juego va más lento.
+
+[b]Límites:[/b] solo se ha probado en un jugador. No está probado con Nitrate ni con High FPS Support, que cambian las mismas partes.
+
+[h1]Optimizer and Profiler[/h1]
+Makes tModLoader run better [b]with many mods[/b] and shows which ones slow it down.
+[list]
+[*]No slow motion below 60 FPS.
+[*]Avoids draws nobody sees and repeated checks.
+[*]Gives back memory left over from loading mods.
+[*]Fewer stutters when exploring new map areas.
+[/list]
+The fixes work on their own. Each one can be turned off in the mod config.
+
+[b]Results[/b] with 86 mods on an i5-13420H, not guaranteed on your PC:
+[list]
+[*]About 20% less processor work per frame at 1280x720.
+[*]1.4 GB less reserved memory when entering a world.
+[/list]
+Much of the per-frame gain depends on having Wrath of the Gods and Hunt of the Old God enabled.
+
+[b]To measure:[/b] type /profile inside a world, play for a while and type /profile again. The game runs slower while measuring.
+
+[b]Limits:[/b] only tested in single player. Not tested with Nitrate or High FPS Support, which change the same parts.
+
+[url=https://github.com/desingliuk-oss/MedidorMods]GitHub[/url]

@@ -28,6 +28,12 @@ Medido con 86 mods (Calamity, Thorium, Fargo's Souls, Infernum…), un i5-13420H
 
 Es el trabajo del procesador por fotograma: para 60 FPS hacen falta menos de 16,7 ms. La velocidad de la partida pasó de un 85-90 % a un 100 %. Con otros mods u otro PC, las cifras cambian. Buena parte de la ganancia viene de Wrath of the Gods y Hunt of the Old God.
 
+## Capturas
+
+![Resumen](capturas/1-resumen.jpg)
+
+![Tiempo de cada mod](capturas/2-mods.jpg)
+
 ## Cómo se mide
 
 1. Dentro de un mundo, escribe `/medir` (o `/profile`). También puedes elegir una tecla en Controles.
@@ -42,12 +48,19 @@ Cada medición se guarda como texto en `tModLoader/MedidorMods`, dentro de tus d
 - Los cambios que un mod hace por dentro de Terraria aparecen en "Terraria y cambios internos".
 - La primera medición tarda unos segundos en prepararse. Al cerrar la ventana, el medidor se retira.
 - Mientras se mide, el juego puede ir a cámara lenta.
+- Solo se ha probado en un jugador.
 - No está probado junto a Nitrate ni a High FPS Support, que cambian las mismas partes.
 
 ## Compilar
 
 Copia esta carpeta en `ModSources` con el nombre `MedidorMods` y usa **Compilar y recargar**. Hace falta el SDK de .NET 8.
 
+## Licencia
+
+Puedes usarlo gratis, incluirlo en colecciones y aprender del código. No puedes volver a subirlo, venderlo ni presentarlo como tuyo. Si reutilizas una parte, da crédito a **Liu** y enlaza aquí. Los detalles están en [LICENSE.md](LICENSE.md).
+
 ## English
 
 Makes tModLoader run better with many mods and shows which ones slow it down. With 86 mods, processor work per frame dropped by about 20 %, and the game kept its normal speed instead of slow motion below 60 FPS. Each fix can be turned off in the mod config. To measure, type `/profile` inside a world, play for a minute or two and type `/profile` again. Nothing is sent online.
+
+Free to use, but do not re-upload, sell or claim it as yours. Credit **Liu** if you reuse code. See [LICENSE.md](LICENSE.md).
