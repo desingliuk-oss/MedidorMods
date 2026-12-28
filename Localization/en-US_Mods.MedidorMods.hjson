@@ -75,6 +75,11 @@ Configs: {
 			Tooltip: Below 60 FPS, lights and tiles refresh slightly less often. Only works with Color lighting; White already costs less.
 		}
 
+		MemoriaLimpia: {
+			Label: Give back spare memory
+			Tooltip: When entering a world, returns the memory left empty after loading mods. Makes loading a couple of seconds longer.
+		}
+
 		VelocidadNormal: {
 			Label: Avoid slow motion
 			Tooltip: Below 60 FPS, the game keeps its normal speed even if it looks less smooth.

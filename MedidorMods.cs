@@ -188,6 +188,8 @@ public class SistemaMedidor : ModSystem
 
 public class JugadorMedidor : ModPlayer
 {
+	public override void OnEnterWorld() => Optimizador.LimpiarMemoria(Mod.Logger.Info);
+
 	public override void ProcessTriggers(TriggersSet triggersSet)
 	{
 		if (MedidorMods.Tecla?.JustPressed == true)

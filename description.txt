@@ -5,6 +5,7 @@ Mejoras (se pueden apagar una a una en la configuración del mod):
 - No se dibujan cosas que nadie ve.
 - No se repiten cuentas que dan lo mismo.
 - Las luces descansan un poco cuando el juego va lento.
+- Se devuelve al PC la memoria que sobra tras cargar los mods.
 
 Para medir, escribe /medir dentro de un mundo, juega un rato y vuelve a escribir /medir.
 
@@ -17,5 +18,6 @@ Fixes (each one can be turned off in the mod config):
 - Things nobody sees are not drawn.
 - Checks with the same result are not repeated.
 - Lighting rests a little when the game is slow.
+- Memory left over from loading mods is given back.
 
 To measure, type /profile inside a world, play for a while and type /profile again.

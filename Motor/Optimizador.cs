@@ -21,7 +21,7 @@ internal static class Optimizador
 	private const BindingFlags Todo = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
 	// Los pone Ajustes. Son campos sueltos para poder compararlos uno a uno sin recargar.
-	internal static bool DibujosInutiles, CuentasRepetidas, LucesTranquilas, VelocidadNormal;
+	internal static bool DibujosInutiles, CuentasRepetidas, LucesTranquilas, VelocidadNormal, MemoriaLimpia;
 
 	/// <summary>Trabajo evitado, para enseñarlo en la ventana.</summary>
 	internal static long Dibujos, Cuentas, Luces;
@@ -39,7 +39,7 @@ internal static class Optimizador
 
 	internal static void Olvidar()
 	{
-		DibujosInutiles = CuentasRepetidas = LucesTranquilas = VelocidadNormal = false;
+		DibujosInutiles = CuentasRepetidas = LucesTranquilas = VelocidadNormal = MemoriaLimpia = false;
 		efectosHasta = 0;
 		guardado = -1;
 		listaDeCopias = null;
@@ -55,6 +55,23 @@ internal static class Optimizador
 		catch (Exception e) {
 			avisar($"Mejora no disponible ({nombre}): {e.Message}");
 		}
+	}
+
+	// --- Memoria ------------------------------------------------------------------
+
+	/// <summary>
+	/// Cargar muchos mods deja más de 1 GB de huecos que .NET no devuelve solo. Se compacta al entrar en el
+	/// mundo, donde la pausa de un par de segundos parece parte de la carga. Si no hay huecos, no hace nada.
+	/// </summary>
+	internal static void LimpiarMemoria(Action<string> anotar)
+	{
+		if (!MemoriaLimpia || GC.GetGCMemoryInfo(GCKind.Any).FragmentedBytes < 300L << 20)
+			return;
+		long antes = GC.GetGCMemoryInfo(GCKind.Any).TotalCommittedBytes;
+		var reloj = System.Diagnostics.Stopwatch.StartNew();
+		System.Runtime.GCSettings.LargeObjectHeapCompactionMode = System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce;
+		GC.Collect(2, GCCollectionMode.Aggressive, true, true);
+		anotar($"Memoria devuelta: {(antes - GC.GetGCMemoryInfo(GCKind.Any).TotalCommittedBytes) >> 20} MB en {reloj.ElapsedMilliseconds} ms");
 	}
 
 	// --- Dibujos inútiles de otros mods ------------------------------------------

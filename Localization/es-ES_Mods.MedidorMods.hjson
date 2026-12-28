@@ -75,6 +75,11 @@ Configs: {
 			Tooltip: Por debajo de 60 FPS, las luces y los bloques se refrescan un poco menos a menudo. Solo actúa con la iluminación en Color; Blanca ya gasta menos.
 		}
 
+		MemoriaLimpia: {
+			Label: Devolver la memoria que sobra
+			Tooltip: Al entrar en un mundo, devuelve al PC la memoria que quedó vacía tras cargar los mods. Alarga la carga un par de segundos.
+		}
+
 		VelocidadNormal: {
 			Label: Evitar la cámara lenta
 			Tooltip: Por debajo de 60 FPS, el juego sigue a su velocidad normal aunque se vea menos fluido.

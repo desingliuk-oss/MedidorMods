@@ -13,6 +13,7 @@ public class Ajustes : ModConfig
 	[DefaultValue(true)] public bool CuentasRepetidas;
 	[DefaultValue(true)] public bool LucesTranquilas;
 	[DefaultValue(true)] public bool VelocidadNormal;
+	[DefaultValue(true)] public bool MemoriaLimpia;
 
 	public override void OnChanged()
 	{
@@ -20,5 +21,6 @@ public class Ajustes : ModConfig
 		Optimizador.CuentasRepetidas = CuentasRepetidas;
 		Optimizador.LucesTranquilas = LucesTranquilas;
 		Optimizador.VelocidadNormal = VelocidadNormal;
+		Optimizador.MemoriaLimpia = MemoriaLimpia;
 	}
 }
