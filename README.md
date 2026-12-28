@@ -11,7 +11,7 @@ Cada mejora se puede apagar en la configuración del mod.
 | Evitar la cámara lenta | Por debajo de 60 FPS, la partida entera va más lenta. Con esto sigue a su velocidad, a cambio de algún dibujo menos. |
 | Saltar dibujos que nadie ve | Wrath of the Gods y Hunt of the Old God redibujan al personaje en cada fotograma para efectos que casi nunca están activos. |
 | No repetir cuentas | Recuerda un momento si hay un pilón cerca y cuánto llevas del bestiario. |
-| Luces más tranquilas | Por debajo de 60 FPS, luces y bloques se refrescan cada 6 fotogramas en vez de cada 4. |
+| Luces más tranquilas | Por debajo de 60 FPS, luces y bloques se refrescan cada 6 fotogramas en vez de cada 4. Solo actúa con la iluminación en Color. |
 
 ### Resultados
 

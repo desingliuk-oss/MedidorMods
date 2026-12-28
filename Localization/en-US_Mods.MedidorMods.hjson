@@ -72,7 +72,7 @@ Configs: {
 
 		LucesTranquilas: {
 			Label: Calmer lighting when slow
-			Tooltip: Below 60 FPS, lights and tiles refresh slightly less often.
+			Tooltip: Below 60 FPS, lights and tiles refresh slightly less often. Only works with Color lighting; White already costs less.
 		}
 
 		VelocidadNormal: {

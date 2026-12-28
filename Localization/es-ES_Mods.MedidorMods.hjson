@@ -72,7 +72,7 @@ Configs: {
 
 		LucesTranquilas: {
 			Label: Luces más tranquilas si va lento
-			Tooltip: Por debajo de 60 FPS, las luces y los bloques se refrescan un poco menos a menudo.
+			Tooltip: Por debajo de 60 FPS, las luces y los bloques se refrescan un poco menos a menudo. Solo actúa con la iluminación en Color; Blanca ya gasta menos.
 		}
 
 		VelocidadNormal: {
