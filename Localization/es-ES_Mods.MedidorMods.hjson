@@ -1,0 +1,83 @@
+Keybinds.Medir.DisplayName: Empezar o terminar de medir
+
+Ventana: {
+	Titulo: Medidor de rendimiento
+	Comando: Empieza a medir el rendimiento. Escríbelo otra vez para ver el resultado.
+	Preparando: Preparando el medidor… {0} %
+	Midiendo: Midiendo {0} · {1} FPS · {2} ms de trabajo · /medir para terminar
+	Quitando: Quitando el medidor…
+	Cerrar: Cerrar
+	Otra: Medir otra vez
+	PestanaResumen: Resumen
+	PestanaMods: Mods
+	PestanaMemoria: Memoria
+	PestanaMundo: Crear mundo
+	NotaResumen: Para ir a 60 FPS, el procesador debe acabar cada fotograma en menos de 16,7 ms.
+	NotaMods: Tiempo medio de procesador por fotograma. No incluye el trabajo de la gráfica.
+	NotaMemoria: Imágenes que cada mod tiene cargadas ahora mismo. Ocupan la memoria de la gráfica.
+	NotaMundo: Cuánto tardó cada paso la última vez que creaste un mundo sin cerrar el juego.
+	ResumenFps: "{0} FPS de media · {1} FPS en los peores momentos"
+	ResumenTrabajo: Trabajo por fotograma: {0} ms (juego {1}, dibujo {2})
+	ResumenTiempo: Medido durante {0} s, {1} fotogramas. El medidor gastó {2} ms por fotograma, ya descontados.
+	PocosDatos: Hay pocos datos. Mide al menos un minuto, y mejor durante un combate.
+	VaBien: El juego ha ido fluido durante la medición.
+	LimiteProcesador: El procesador no da abasto ({0} ms). Quitar los mods que más tardan es lo que más ayudará.
+	CercaProcesador: El procesador va justo ({0} ms). Un combate grande puede bajar los FPS.
+	LimiteGrafica: El procesador va sobrado ({0} ms), pero los FPS son bajos. Puede ser la gráfica, su memoria o un límite de FPS.
+	Tirones: Hubo {0} fotogramas lentos (más de 25 ms).
+	TironesLimpieza: Muchos tirones coinciden con la limpieza de memoria. Los mods crean {0} MB de datos temporales por segundo.
+	RamLlena: La RAM del PC está al {0} %. El juego tiene reservados {1}. Cierra otros programas o reinicia el juego.
+	Peores: Los mods que más tardan
+	TituloTirones: Los peores tirones
+	TironFila: "{0} · {1} ms (juego {2}, dibujo {3}) · {4} NPC, {5} proyectiles"
+	TironMod: "{0}: {1} ms"
+	ConJefe: con jefe
+	ConLimpieza: limpieza de memoria
+	Mejoras: En cada fotograma, las mejoras evitaron {0} dibujos inútiles y {1} cuentas repetidas, y {2} % de las veces dejaron descansar las luces.
+	Guardado: Informe guardado en {0}
+	Resto: Terraria y cambios internos
+	RestoNota: Incluye el propio juego y los cambios que los mods hacen dentro de él, que no se pueden separar por mod.
+	ModFila: máximo {0} ms, {1} llamadas por fotograma
+	MemoriaResumen: El juego tiene reservados {0} ({1} en datos). RAM del PC: {2} de {3} en uso. Imágenes cargadas: {4}.
+	MemoriaFila: "{0} imágenes · RAM estimada al cargar: {1}"
+	SinMundo: Aún no hay datos. Crea un mundo y vuelve a medir sin cerrar el juego.
+	MundoResumen: El mundo tardó {0} min en crearse, en {1} pasos.
+	ParteLuces: Luces
+	ParteBloques: Bloques y paredes
+	ParteFondos: Fondos
+	ParteAgua: Agua
+	ParteNpcs: Enemigos y NPC
+	ParteProyectiles: Proyectiles
+	ParteParticulas: Partículas
+	ParteJugador: Jugador
+	ParteInterfaz: Interfaz y mapa
+	ParteMundo: Vida del mundo
+	ParteEfectos: Efectos de pantalla
+	ParteSonido: Sonido
+}
+
+Configs: {
+	Ajustes: {
+		DisplayName: Mejoras de rendimiento
+
+		DibujosInutiles: {
+			Label: Saltar dibujos que nadie ve
+			Tooltip: Wrath of the Gods y Hunt of the Old God redibujan al personaje para efectos que casi nunca están activos.
+		}
+
+		CuentasRepetidas: {
+			Label: No repetir cuentas
+			Tooltip: Recuerda durante un momento si hay un pilón cerca y cuánto llevas del bestiario.
+		}
+
+		LucesTranquilas: {
+			Label: Luces más tranquilas si va lento
+			Tooltip: Por debajo de 60 FPS, las luces y los bloques se refrescan un poco menos a menudo.
+		}
+
+		VelocidadNormal: {
+			Label: Evitar la cámara lenta
+			Tooltip: Por debajo de 60 FPS, el juego sigue a su velocidad normal aunque se vea menos fluido.
+		}
+	}
+}

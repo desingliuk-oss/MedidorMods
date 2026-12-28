@@ -1,0 +1,83 @@
+Keybinds.Medir.DisplayName: Start or stop measuring
+
+Ventana: {
+	Titulo: Performance Meter
+	Comando: Starts measuring performance. Type it again to see the results.
+	Preparando: Preparing the meter… {0}%
+	Midiendo: Measuring {0} · {1} FPS · {2} ms of work · /profile to stop
+	Quitando: Removing the meter…
+	Cerrar: Close
+	Otra: Measure again
+	PestanaResumen: Summary
+	PestanaMods: Mods
+	PestanaMemoria: Memory
+	PestanaMundo: World creation
+	NotaResumen: To reach 60 FPS, the processor must finish each frame in under 16.7 ms.
+	NotaMods: Average processor time per frame. It does not include graphics card work.
+	NotaMemoria: Images each mod has loaded right now. They use graphics card memory.
+	NotaMundo: How long each step took the last time you created a world without closing the game.
+	ResumenFps: "{0} FPS on average · {1} FPS at the worst moments"
+	ResumenTrabajo: Work per frame: {0} ms (game {1}, drawing {2})
+	ResumenTiempo: Measured for {0} s, {1} frames. The meter used {2} ms per frame, already subtracted.
+	PocosDatos: There is little data. Measure for at least a minute, ideally during a fight.
+	VaBien: The game ran smoothly while measuring.
+	LimiteProcesador: The processor cannot keep up ({0} ms). Removing the slowest mods will help the most.
+	CercaProcesador: The processor is close to its limit ({0} ms). A big fight may lower your FPS.
+	LimiteGrafica: The processor has time to spare ({0} ms), but FPS is low. It may be the graphics card, its memory or an FPS limit.
+	Tirones: There were {0} slow frames (over 25 ms).
+	TironesLimpieza: Many stutters match memory cleanup. Mods create {0} MB of temporary data per second.
+	RamLlena: Your PC's RAM is {0}% full. The game has reserved {1}. Close other programs or restart the game.
+	Peores: Slowest mods
+	TituloTirones: Worst stutters
+	TironFila: "{0} · {1} ms (game {2}, drawing {3}) · {4} NPCs, {5} projectiles"
+	TironMod: "{0}: {1} ms"
+	ConJefe: boss fight
+	ConLimpieza: memory cleanup
+	Mejoras: Per frame, the fixes avoided {0} useless draws and {1} repeated checks, and rested the lighting {2}% of the time.
+	Guardado: Report saved in {0}
+	Resto: Terraria and internal changes
+	RestoNota: Includes the game itself and the changes mods make inside it, which cannot be split by mod.
+	ModFila: maximum {0} ms, {1} calls per frame
+	MemoriaResumen: The game has reserved {0} ({1} in data). PC RAM: {2} of {3} in use. Loaded images: {4}.
+	MemoriaFila: "{0} images · estimated RAM at load: {1}"
+	SinMundo: No data yet. Create a world and measure again without closing the game.
+	MundoResumen: The world took {0} min to create, in {1} steps.
+	ParteLuces: Lighting
+	ParteBloques: Blocks and walls
+	ParteFondos: Backgrounds
+	ParteAgua: Water
+	ParteNpcs: Enemies and NPCs
+	ParteProyectiles: Projectiles
+	ParteParticulas: Particles
+	ParteJugador: Player
+	ParteInterfaz: Interface and map
+	ParteMundo: World life
+	ParteEfectos: Screen effects
+	ParteSonido: Sound
+}
+
+Configs: {
+	Ajustes: {
+		DisplayName: Performance Fixes
+
+		DibujosInutiles: {
+			Label: Skip drawing nobody sees
+			Tooltip: Wrath of the Gods and Hunt of the Old God redraw your character for effects that are rarely active.
+		}
+
+		CuentasRepetidas: {
+			Label: Do not repeat checks
+			Tooltip: Briefly remembers whether a pylon is nearby and your bestiary progress.
+		}
+
+		LucesTranquilas: {
+			Label: Calmer lighting when slow
+			Tooltip: Below 60 FPS, lights and tiles refresh slightly less often.
+		}
+
+		VelocidadNormal: {
+			Label: Avoid slow motion
+			Tooltip: Below 60 FPS, the game keeps its normal speed even if it looks less smooth.
+		}
+	}
+}

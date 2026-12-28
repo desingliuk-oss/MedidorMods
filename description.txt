@@ -1,0 +1,21 @@
+Hace que tModLoader vaya mejor con muchos mods, y te enseña cuáles lo frenan.
+
+Mejoras (se pueden apagar una a una en la configuración del mod):
+- El juego no va a cámara lenta por debajo de 60 FPS.
+- No se dibujan cosas que nadie ve.
+- No se repiten cuentas que dan lo mismo.
+- Las luces descansan un poco cuando el juego va lento.
+
+Para medir, escribe /medir dentro de un mundo, juega un rato y vuelve a escribir /medir.
+
+---
+
+Makes tModLoader run better with many mods, and shows which ones slow it down.
+
+Fixes (each one can be turned off in the mod config):
+- No slow motion below 60 FPS.
+- Things nobody sees are not drawn.
+- Checks with the same result are not repeated.
+- Lighting rests a little when the game is slow.
+
+To measure, type /profile inside a world, play for a while and type /profile again.
