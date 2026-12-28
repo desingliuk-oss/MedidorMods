@@ -1,6 +1,6 @@
 displayName = Optimizador y medidor / Optimizer and Profiler
 author = Liu
-version = 0.4
+version = 0.5
 side = Client
 buildIgnore = *.csproj, *.user, *.sln, *.md, .gitignore, .gitattributes, .git\*, bin\*, obj\*, .vs\*, .vscode\*, Properties\*, capturas\*
 homepage = https://github.com/desingliuk-oss/MedidorMods

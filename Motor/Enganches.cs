@@ -84,8 +84,7 @@ internal static class Enganches
 		if (Listo)
 			return true;
 		if (pendientes == null) {
-			string dll = typeof(Main).Assembly.Location;
-			busqueda ??= Task.Run(() => Buscar(dll));
+			busqueda ??= Task.Run(Buscar);
 			if (!busqueda.IsCompleted)
 				return false;
 			var (nombres, codigos) = busqueda.Result;
@@ -126,52 +125,77 @@ internal static class Enganches
 
 	// --- Búsqueda --------------------------------------------------------------
 
-	private static (HashSet<string>, List<int>) Buscar(string dll)
+	/// <summary>Mira el código del juego que ya está en memoria: no se abre ningún archivo.</summary>
+	private static (HashSet<string>, List<int>) Buscar()
 	{
 		var nombres = new HashSet<string>();
 		var metodos = new List<int>();
-		using var modulo = ModuleDefinition.ReadModule(dll);
-		foreach (var tipo in modulo.GetTypes()) {
-			if (tipo.HasGenericParameters || !Interesa(tipo))
+		foreach (var tipo in typeof(Main).Assembly.GetTypes()) {
+			if (tipo.IsGenericTypeDefinition || !Interesa(tipo))
 				continue;
-			foreach (var m in tipo.Methods) {
-				if (!m.HasBody || m.HasGenericParameters || m.IsConstructor || Ignorar.Contains(m.Name))
+			foreach (var m in tipo.GetMethods(Todo | BindingFlags.DeclaredOnly)) {
+				if (m.IsGenericMethodDefinition || Ignorar.Contains(m.Name) || m.GetMethodBody()?.GetILAsByteArray() is not { } il)
 					continue;
 				bool alguna = false;
-				foreach (var i in m.Body.Instructions) {
-					if (i.OpCode != OpCodes.Callvirt || i.Operand is not MethodDefinition d || !SeMide(d))
+				foreach (int codigo in LlamadasVirtuales(il)) {
+					// Los que empiezan por 6 son métodos del propio juego; los demás, de fuera o genéricos.
+					if (codigo >> 24 != 6 || m.Module.ResolveMethod(codigo) is not MethodInfo d || !SeMide(d))
 						continue;
-					nombres.Add(Clave(d));
+					nombres.Add(d.DeclaringType.FullName + "::" + d.Name);
 					alguna = true;
 				}
 				if (alguna)
-					metodos.Add(m.MetadataToken.ToInt32());
+					metodos.Add(m.MetadataToken);
 			}
 		}
 		return (nombres, metodos);
 	}
 
+	private static readonly Dictionary<short, System.Reflection.Emit.OperandType> Datos = typeof(System.Reflection.Emit.OpCodes)
+		.GetFields().Select(f => (System.Reflection.Emit.OpCode)f.GetValue(null)).ToDictionary(o => o.Value, o => o.OperandType);
+
+	/// <summary>Recorre las instrucciones de un método y devuelve a qué llama con «callvirt».</summary>
+	private static IEnumerable<int> LlamadasVirtuales(byte[] il)
+	{
+		for (int i = 0; i < il.Length;) {
+			short orden = il[i++];
+			if (orden == 0xFE)
+				orden = (short)(0xFE00 | il[i++]);
+			if (orden == System.Reflection.Emit.OpCodes.Callvirt.Value)
+				yield return BitConverter.ToInt32(il, i);
+			i += Datos[orden] switch {
+				System.Reflection.Emit.OperandType.InlineNone => 0,
+				System.Reflection.Emit.OperandType.ShortInlineBrTarget or System.Reflection.Emit.OperandType.ShortInlineI
+					or System.Reflection.Emit.OperandType.ShortInlineVar => 1,
+				System.Reflection.Emit.OperandType.InlineVar => 2,
+				System.Reflection.Emit.OperandType.InlineI8 or System.Reflection.Emit.OperandType.InlineR => 8,
+				System.Reflection.Emit.OperandType.InlineSwitch => 4 + 4 * BitConverter.ToInt32(il, i),
+				_ => 4,
+			};
+		}
+	}
+
 	/// <summary>Los métodos gigantes de Terraria se dejan en paz: otros mods ya los modifican.</summary>
-	private static bool Interesa(TypeDefinition t)
+	private static bool Interesa(Type t)
 	{
 		while (t.DeclaringType != null)
 			t = t.DeclaringType;
-		return t.Namespace.StartsWith("Terraria.ModLoader") && !t.Namespace.StartsWith("Terraria.ModLoader.UI")
+		return t.Namespace?.StartsWith("Terraria.ModLoader") == true && !t.Namespace.StartsWith("Terraria.ModLoader.UI")
 			|| t.Name is "SkyManager" or "OverlayManager" or "GameInterfaceLayer";
 	}
 
-	private static bool SeMide(MethodDefinition m)
+	private static bool SeMide(MethodInfo m)
 	{
-		if (!m.IsVirtual || m.IsFinal || m.IsGetter || m.IsSetter || m.HasGenericParameters || Ignorar.Contains(m.Name))
+		if (!m.IsVirtual || m.IsFinal || m.IsSpecialName || m.IsGenericMethodDefinition || Ignorar.Contains(m.Name))
 			return false;
 		var t = m.DeclaringType;
 		if (t.Name is "CustomSky" or "Overlay")
 			return m.Name is "Update" or "Draw";
 		if (t.Name == "GameInterfaceLayer")
 			return m.Name == "DrawSelf";
-		if (!t.Namespace.StartsWith("Terraria.ModLoader") || t.HasGenericParameters)
+		if (t.IsNested || t.Namespace?.StartsWith("Terraria.ModLoader") != true || t.IsGenericTypeDefinition)
 			return false;
-		for (var b = t; b != null; b = b.BaseType?.Resolve())
+		for (var b = t; b != null; b = b.BaseType)
 			if (b.Name is "ModType" or "ModType`1" or "ModType`2")
 				return true;
 		return false;
